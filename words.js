@@ -85,7 +85,15 @@ function boardHTML(i,j){
  return '<div class="cross" style="--width:'+width+';--height:'+height+'">'+html+'</div>'
 }
 function laugh(){
- return `<svg class="laugh" viewBox="0 0 100 100" aria-label="Катя хохочет"><g fill="#703435"><circle cx="18" cy="37" r="16"/><circle cx="82" cy="37" r="16"/><circle cx="50" cy="46" r="40"/></g><circle cx="50" cy="54" r="36" fill="#ffca92"/><path d="M12 43 Q22 -7 67 15 Q90 24 87 45 Q60 40 51 24 Q36 43 12 43" fill="#8d4935"/><path d="M24 49 L39 54 L25 57 M76 49 L61 54 L75 57" fill="none" stroke="#572639" stroke-width="4" stroke-linecap="round"/><path d="M30 62 Q50 68 70 62 C68 93 32 93 30 62" fill="#69203a"/><path d="M38 79 Q50 67 62 79 Q50 90 38 79" fill="#ff678f"/><path d="M33 64 Q50 68 67 64 L64 69 Q50 73 36 69" fill="white"/><path d="M22 56 Q4 62 14 70 Q23 73 22 56 M78 56 Q96 62 86 70 Q77 73 78 56" fill="#61d6ff"/><text x="66" y="24" font-size="21">⭐</text></svg>`
+ return `<button class="katya" type="button" aria-label="Катя хохочет. Повторить смех" onclick="replayLaugh(this)">
+ <span class="katya-frame"><img src="katya.png" alt="" onload="replayLaugh(this.closest('button'))"></span>
+ <i aria-hidden="true">Ха!</i><i aria-hidden="true">Хи-хи!</i><em aria-hidden="true">↻</em></button>`
+}
+function replayLaugh(button){
+ if(!button)return
+ button.classList.remove('laughing')
+ void button.offsetWidth
+ button.classList.add('laughing')
 }
 function peek(){
  const el=document.createElement('aside')
@@ -183,4 +191,7 @@ function round(m,i,j){
   const t=setTimeout(peek,1300+Math.random()*1800)
   cleanup=()=>clearTimeout(t)
  }
+}
+function katyaPreview(){
+ view(2,'<div class="solved">'+title('Словесная орбита','Катя и Тёма')+laugh()+'<div class="card">Тёма написал первый роман на клавиатуре. Называется «Ыыыыыыыыыы».</div><p class="muted">Нажми на Катю, чтобы рассмешить её ещё раз.</p>'+stack(btn('Играть со словами',club,'primary'),btn('К Тёме',home))+'</div>')
 }
