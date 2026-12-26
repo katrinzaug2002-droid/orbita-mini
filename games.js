@@ -1,6 +1,6 @@
-const games=[['Курс на Зефир','🚀',route],['Эхо мотора','🎵',memory],['Что изменилось?','🔎',difference],['Завтрак экипажа','🛒',budget],['Мастерская','🎨',studio],['Кошачья логика','🧠',logic]]
+const games=[['Курс на Зефир','🚀',route],['Эхо мотора','🎵',memory],['Что изменилось?','🔎',difference],['Завтрак экипажа','🛒',budget],['Мастерская','🎨',studio],['Кошачья логика','🧠',logic],['Словесная орбита','🔤',club]]
 function lab(){
- view(2,title('Без таймера · можно подумать','Игротека')+stack(btn('🎲 Удиви меня!',surprise,'primary'))+'<div class="grid">'+games.map(g=>btn('<span class="big">'+g[1]+'</span><br>'+g[0],()=>play(g))).join('')+'</div><h2>Школьные планеты</h2>'+stack(...subjects.map(([name,icon,ts],i)=>btn(icon+' '+name+' · '+unused(ts).length+' новых',()=>school(i)))))
+ view(2,title('Без таймера · можно подумать','Игротека')+stack(btn('🎲 Удиви меня!',surprise,'primary'))+btn('🔤 Словесная орбита ›<small>Слова и кроссворды</small>',()=>play(games[6]),'wordlink')+'<div class="grid">'+games.slice(0,6).map(g=>btn('<span class="big">'+g[1]+'</span><br>'+g[0],()=>play(g))).join('')+'</div><h2>Школьные планеты</h2>'+stack(...subjects.map(([name,icon,ts],i)=>btn(icon+' '+name+' · '+unused(ts).length+' новых',()=>school(i)))))
 }
 function play(g){S.likes[g[0]]=(S.likes[g[0]]||0)+1;S.last=g[0];g[2]()}
 function surprise(){play(pick(games.filter(g=>g[0]!==S.last)))}
