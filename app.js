@@ -21,7 +21,7 @@ const art=i=>`<div class="cover" style="background-position:${i%2*100}% ${Math.f
 const clip=name=>'<video src="'+name+'.mp4" autoplay muted playsinline loop></video>'
 page.onclick=e=>{const el=e.target.closest('[data-act]');if(el)actions[el.dataset.act]?.()}
 function view(tab,html,full=false){
- cleanup();cleanup=()=>{}
+ catSounds.stop();cleanup();cleanup=()=>{}
  clearTimeout(timer);$('output').textContent=''
  const old=actions
  actions=[]
@@ -37,7 +37,7 @@ function record(skill,ok,id=null){
  S.log.push({skill,ok,id,day:new Date().toLocaleDateString('ru')});save()
 }
 function purr(){
- S.pet++;save()
+ catSounds.sound('purr');S.pet++;save()
  $('.bubble').textContent=pick(['Мур-р-р. Включаю обогрев коленок!','Ещё за ушком. Левее… Нет, моим левее!','Я не спал. Я проверял веки изнутри.','Погладь ещё раз, и я прощу тебе закрытую дверь.','Капитан Катя, ты пахнешь приключениями!','Мурчу на частоте 42 котогерца.'])
  tg?.HapticFeedback?.impactOccurred('soft')
 }
@@ -50,7 +50,7 @@ function home(){
  <button class="daily" onclick="daily()">☀️ Задание дня</button><div class="bubble">${line}</div>${kitten()}
  ${S.items.filter(i=>i!==4&&i!==2).map(i=>{let [icon,name,,x,y]=goods[i];[x,y]=S.places[i]||[x,y];return `<button class="loot" data-id="${i}" style="left:${x}%;top:${y}%" aria-label="${name}">${i===3?'🫧🐠':icon}</button>`}).join('')}
  <div class="start">${btn('<span>🚀 Кто нажал «Пуск»?</span><span>'+S.ends.length+'/3 ›</span>',intro,'primary')}</div></div>`,true)
- puppet()
+ puppet();catSounds.room()
  for(const el of page.querySelectorAll('.loot')){
   const id=+el.dataset.id
   el.onpointerdown=e=>{el.setPointerCapture(e.pointerId)}
@@ -88,4 +88,3 @@ function journal(){
  for(const r of S.log){let a=groups[r.skill]??=[0,0];a[0]+=Number(r.ok);a[1]++}
  view(-1,title('Дневник · на этом устройстве','Как идут дела')+`<div class="card">Финалы ${S.ends.length}/3 · Экспедиции ${S.read.length}/6<br>Фильмы ${S.films.length}/2 · Поглаживания ${S.pet}</div>`+S.ends.map(i=>'<p>🏅 '+endings[i][0]+'</p>').join('')+'<h2>Для родителей</h2><p class="muted">Успехи с первой попытки. Советы появляются после трёх заданий по теме. Тренировки и ответы в чате учитываются отдельно.</p>'+(S.log.length?Object.entries(groups).map(([skill,[a,n]])=>`<div class="card">${skill} · ${a}/${n}<progress value="${a}" max="${n}"></progress>${n>=3&&a/n<.7?'Стоит потренироваться ещё':''}</div>`).join(''):'Сыграйте в первую игру вместе.')+stack(btn('К заданиям',lab)))
 }
-

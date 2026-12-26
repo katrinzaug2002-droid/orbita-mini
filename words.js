@@ -100,7 +100,7 @@ function peek(){
  el.className='peek';el.setAttribute('aria-hidden','true')
  el.innerHTML=kitten()+'<b>'+pick(['Кусь!','Мяу?!','Я всё видел!','Тут рыба?','Апчхи!'])+'</b>'
  el.querySelector('.cat').removeAttribute('tabindex')
- page.append(el)
+ page.append(el);catSounds.sound('meow')
  setTimeout(()=>el.remove(),2300)
 }
 function round(m,i,j){

@@ -59,3 +59,4 @@ a{color:#ffdf91}
 .loot[data-id="3"]{border:3px solid #a8edff;border-radius:20px 20px 50% 50%;background:#61d9ffc9;font-size:24px;padding:4px}
 .loot[data-id="3"]{left:min(76%,var(--left,8%))}
 @media(max-width:365px){.brand{font-size:16px}.big{font-size:25px}.start button{font-size:15px}}
+@media(max-width:390px){header{gap:5px;padding-inline:9px}header button:not(.brand){padding-inline:8px}.brand{font-size:clamp(14px,4.6vw,18px)}}
